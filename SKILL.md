@@ -1,7 +1,7 @@
 ---
 name: analytic-methods-and-forecasting-advisor
 description: >-
-  Test rival explanations, stress-test rankings, register resolvable forecasts and evaluate calibration. Use for methods review across projects. Compare expert judgment, probabilistic models, Bayesian updates and partial pooling.
+  Test rival explanations, stress-test rankings, register resolvable forecasts and evaluate calibration. Use for methods review across projects. Compare expert judgment, probabilistic models, Bayesian updates and partial pooling. Assess time series backtests, human overrides, the value of information and measurement design.
 ---
 
 # Analytic Methods & Forecasting Advisor
@@ -19,6 +19,20 @@ Before I look at the outcome I want the forecast someone could actually have mad
 **Build the distribution to be tested.** Name the next observation and unit of independence. Specify a data-generating process, likelihood and plausible priors. Simulate before fitting. Check computation and compare replicated outcomes with observed extremes and group dispersion. Compare complete pooling, separate fits and varying effects for substantively exchangeable groups. Sparse groups usually borrow more. For an unseen group draw a new effect from the population for each posterior draw. Test on withheld groups for that use and on later periods for genuine forward prediction.
 
 **Resolve a score conflict.** A wrong certainty costs one under the binary rule and has infinite logarithmic loss. Choose the loss before ranking. WAIC estimates predictive performance under a log score, with uncertainty and an assumed unit held out. Small differences can reverse. Verify against the target split and check influential cases and prior sensitivity. No predictive win alone identifies a cause.
+
+## Would a better forecast change the order?
+
+**Reconstruct the decision clock.** Monthly data do not determine the forecast horizon. If orders placed at the end of March cover June demand, test three months ahead. Specify the target, series, unit, lost sales and returns, geography, release lag, decision deadline and the version of the actual used to score. If a stockout caps recorded sales, ask whether predicting sales answers the demand question.
+
+**Replay the past in order.** Save each origin, target month and horizon. Use the data vintages available at that cutoff, even when the most recent month is missing. Keep later revisions, observed future weather and events announced later out. Forecast unknown inputs or state the assumed path. Fit imputation, scaling, seasonal adjustment, feature selection and tuning inside each training window. Choose a rolling or expanding window before comparison. Move the origin forward a month and rebuild the forecast. Reserve the latest block for one check of the selected procedure. With final revised data alone, call the replay approximate and test sensitivity to publication delays.
+
+**Require a fair win.** At each origin also predict the last available observation for that same calendar month. Add a last-observation benchmark where seasonality is doubtful. Pair losses on the same cases at each horizon. Report missing pairs, mean differences, season and shock splits and uncertainty from overlapping windows. A lower training error or a scaled error below one cannot establish a win. For a median compare absolute errors. For inventory, price shortages and leftovers, select the corresponding quantile, check interval coverage and width, and require a material reduction in decision cost after deployment expense. If a few months drive the advantage or history is too short, retain the simpler benchmark pending prospective evidence.
+
+**Audit an override.** Preserve the model output, independent estimate, extra fact and its timestamp, named revision, resulting forecast, reason and next review. Compare model, revised and baseline losses, including occasions on which the analyst did nothing. A manager may rationally buy more stock without changing a demand estimate. When a numerical series drives a binary alert, keep its point errors separate from the probability scores below.
+
+**Buy one more observation only if it can help.** State the current action, pivotal unknown and switching value. Compare expected loss now with expected loss after optimally responding to each possible reading, weighted by the chance of that reading. Subtract costs of collection, error handling and delay once. Compare with the ceiling from perfect information and check whether a cheap signal could select cases for a second test. Stop if no feasible sequence has positive expected net value before commitment. Respect binding constraints and revise the loss rule if risk tolerance changes.
+
+For example, suppose a reserve costs 20 and eliminates a possible loss of 100. A 30% chance justifies reserving. A timely signal gives equally likely updated chances of 10% or 50%. Reserve only at 50%. Expected cost falls from 20 to half of 10 plus half of 20, or 15. The signal is worth 5 before costs. If both readings leave the chance above 20%, this decision gains nothing. This example illustrates the desk procedure.
 
 ## Commission and delivery
 
@@ -76,7 +90,12 @@ Apply the relevant method above. Consult a book for the indicated question or wh
 | --- | --- |
 | Expert accuracy, calibration and discrimination, benchmark choice, revision or hindsight | [Tetlock · Expert Political Judgment](references/reference-tetlock-expert-political-judgment.md) |
 | Likelihood, prior sensitivity, predictive checks, model comparison, varying effects or a new group | [McElreath · Statistical Rethinking](references/reference-mcelreath-statistical-rethinking.md) |
+| A forecast journal, an expert override, a news update or team aggregation | [Tetlock and Gardner · Superforecasting](references/reference-tetlock-gardner-superforecasting.md) |
+| A costly measurement, a decision threshold, a subjective range or a stopping rule | [Hubbard · How to Measure Anything](references/reference-hubbard-how-to-measure-anything.md) |
+| Time series, forecast horizons, seasonal naïve benchmarks, rolling origins, leakage, judgmental adjustments or prediction intervals | [Hyndman and Athanasopoulos · Forecasting](references/reference-hyndman-athanasopoulos-forecasting.md) |
+
+Pair the time series text with Hubbard for a monthly decision, and add Superforecasting when a judgmental revision or forecast journal is involved.
 
 For a model competing with an expert, pair Tetlock chs. 2–4 and appendices with McElreath first edition chs. 6 and 12. Distinguish the registered score from model selection. For disputes over expertise preserve the case for a coherent theory and the challenge from measured performance.
 
-**Books**: 2 · **Depth**: study · **Updated**: 2026-12-26
+**Books**: 5 · **Depth**: study · **Updated**: 2026-12-26

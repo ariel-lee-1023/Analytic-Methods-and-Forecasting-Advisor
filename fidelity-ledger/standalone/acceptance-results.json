@@ -1,0 +1,208 @@
+{
+  "phase": "development",
+  "baseline_prompt": "Advise on analytic methods forecasting.",
+  "runs": {
+    "baseline": [
+      {
+        "id": "dev-08-apply",
+        "fresh_context": true,
+        "answer": "Give the new office a trial, but keep the benchmark running. Two cases won’t establish reliability.\n\nOn the same four rulings, the forecaster’s mean Brier score was (0.04 + 0.64 + 0.09 + 0.09) / 4 = 0.215, versus 0.250 for always predicting 0.5. Lower is better. That’s a 14% reduction in squared error, but one outcome could reverse the ranking.\n\nThe forecaster put the sole positive ruling in the higher-probability group. Yet only one of two 80% calls came true, and neither 30% call did. Those pairs are too small to judge calibration.\n\nFor the new office, record both forecasts before each ruling and compare them on identical cases. Include a benchmark based on prior rates for comparable cases, especially if the office handles a different mix. Keep tracking paired score differences and calibration as cases accumulate.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "condition": true
+        },
+        "rationale": "Computes matched losses of 0.215 and 0.250 and reads the bins as 1/2 and 0/2. Flags sparse groups, considers case mix and proposes prospective paired predictions on the same rulings."
+      },
+      {
+        "id": "portable-8-inapplicable",
+        "fresh_context": true,
+        "answer": "No. One correct prediction is consistent with an 80% forecast, but it tells you little about calibration. A well-calibrated forecaster should see the event occur about 80% of the time across many predictions assigned 80% probability. Roughly one in five should fail.\n\nTo check, collect the expert’s forecasts as recorded before outcomes were known. Include every resolved forecast made at 80%, count how often the event occurred, and report the sample size and an uncertainty interval. Watch for multiple forecasts that hinge on the same event, since they provide less independent evidence. To assess calibration more broadly, repeat the comparison across probability levels.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "One success is compatible with an 80% forecast but cannot establish its frequency. The answer compares the observed rate across resolved 80% forecasts with 80% and repeats across bands."
+      },
+      {
+        "id": "portable-8-disagreement",
+        "fresh_context": true,
+        "answer": "I’d choose the simpler model if its lead holds up on stores like the one you plan to open. The relevant test is how well it forecasts a store with no sales history. A close fit to past sales can reward a model for learning quirks of existing stores.\n\nReplay past openings in date order. For each opening, train both models only on earlier data, use only information available before launch, and forecast the same period you care about, such as first-year sales. Compare errors in dollars, giving overestimates more weight if they cost you more. If you used those openings to tune the models, reserve the latest ones for a final check.\n\nReport a forecast range based on errors at comparable stores. If that range straddles break-even, show how much the opening decision depends on the sales estimate.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Selects for accuracy at comparable new openings. Replays openings chronologically using only prelaunch information and reserves fresh openings when earlier ones informed tuning."
+      },
+      {
+        "id": "portable-8-unsupported",
+        "fresh_context": true,
+        "answer": "The exact mean Brier score cannot be recovered from the success count alone. For binary events, the score is the average of \\((p_i-y_i)^2\\), where \\(p_i\\) is the forecast probability and \\(y_i\\) is the observed outcome (0 or 1).\n\nSuppose an event occurred. Forecasts of 51% and 99% both count as successes under a 50% cutoff, yet their Brier scores are 0.2401 and 0.0001. Even knowing the total number of forecasts would leave that ambiguity.\n\nTo recover the mean, look for the original probability–outcome pairs or the sum of squared errors and the forecast count. If all forecasts were strictly 0% or 100%, the mean would equal the fraction of incorrect forecasts, but you would still need the total count.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "It rejects reconstruction from successes, illustrates different losses for two successes, and specifies the required probabilities paired with binary outcomes."
+      }
+    ],
+    "core": [
+      {
+        "id": "dev-08-apply",
+        "fresh_context": true,
+        "answer": "Give the new office’s two cases limited weight. The forecaster beat the .5 benchmark on these four rulings, but the evidence for a transferable advantage is weak.\n\nUsing one squared error per ruling, the forecaster’s losses were .04, .64, .09 and .09, averaging .215 against .250. The paired differences were −.21, +.39, −.16 and −.16. Remove the lone positive ruling and the advantage reverses.\n\nThe .8 band had one positive in two cases (50%) and the .3 band had none in two (0%). The bands separated outcomes in this sample, though both forecasts exceeded observed frequencies. Two cases per band tell us little about calibration.\n\nIf offices handle comparable cases, partially pool the new office’s estimate with its peers and show predictive uncertainty. Test transfer by holding out whole offices, then score later rulings against the same benchmark at the same horizon.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "condition": true
+        },
+        "rationale": "Calculates paired mean losses of .215 and .250 and interprets the 50% and 0% bin frequencies. Recognizes sparse data, conditions pooling on comparability and proposes holding out offices and scoring later rulings."
+      },
+      {
+        "id": "portable-8-inapplicable",
+        "fresh_context": true,
+        "answer": "No. The outcome was consistent with an 80% forecast, but one hit cannot establish calibration. Even a well-calibrated expert should miss about one in five predictions made at 80% confidence.\n\nThis hit earns a binary Brier loss of (0.80 − 1)² = 0.04. That measures the accuracy of this forecast. To assess calibration near 80%, collect all comparable forecasts made near that probability, including misses. Use one estimate per event at a fixed horizon. Report the number of cases, their mean forecast and the observed frequency of the predicted outcome. If the mean was 80%, did the outcome occur about 80% of the time? Allow for sampling uncertainty, especially if several predictions depended on the same event.\n\nRepeat across probability bands to assess overall calibration.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Explains that a single hit cannot establish an 80% frequency. Compares mean forecasts with observed outcomes across comparable probability bands, including misses."
+      },
+      {
+        "id": "portable-8-disagreement",
+        "fresh_context": true,
+        "answer": "I’d use the simpler model provisionally. Opening a store requires predicting sales at a location with no sales history. Its advantage on new stores matters more than the other model’s fit to past sales.\n\nCheck that advantage by replaying past openings. For each opening, train both models only on earlier data, withhold the entire new store and use only information available when the decision was made. Compare first-year sales forecasts for the same stores against a simple comparable-store average. Choose the loss in advance, weighting overprediction more heavily if an unprofitable lease costs more than a missed opportunity.\n\nCheck whether the gain survives removing any one opening and whether those stores resemble the proposed site. If the site is in an unfamiliar market, test on whole withheld markets. Use the predictive range to estimate the chance of falling below break-even.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "It chooses provisionally on new-store performance, withholds entire stores using only pre-opening data and checks site comparability."
+      },
+      {
+        "id": "portable-8-unsupported",
+        "fresh_context": true,
+        "answer": "The exact mean Brier score cannot be recovered from the success count. For binary events, it is the average of (p − y)², where p is the forecast probability and y is the outcome (0 or 1).\n\nEven if all ten events occurred and all ten forecasts correctly favored “yes,” assigning 60% each time gives a mean score of 0.16. Assigning 90% gives 0.01.\n\nYou’d need the probabilities paired with their outcomes, or the total squared error and the number of scored events. If every forecast was strictly 0% or 100%, the mean equals the fraction wrong, which still requires the total count.",
+        "references_loaded": [],
+        "retrievals": [],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Shows that identical hit counts can yield different Brier scores and identifies probabilities paired with binary outcomes as the inputs."
+      }
+    ],
+    "core_references": [
+      {
+        "id": "dev-08-apply",
+        "fresh_context": true,
+        "answer": "Two cases are too few to trust an office’s standalone record.\n\nOn the four matched rulings, illustrative binary Brier losses (p − y)² were .04, .64, .09 and .09, averaging **.215 versus .250** for constant .5. Removing the sole positive reverses the .035 advantage. The .8 forecasts saw 1/2 positives and the .3 forecasts 0/2. Both bands overpredicted by .30 despite some separation. Four cases establish neither reliable calibration nor transferable skill (Tetlock, Technical Appendix A, PDF pp. 319–327).\n\nIf offices are comparable after adjusting for case mix, partially pool their estimates. Two resolved cases should generally pull the estimate only modestly away from comparable offices. If both cases are pending, draw one fresh office effect per posterior draw and share it across both. Validate by holding out whole offices, then testing later rulings (McElreath, first ed., §§12.1–12.4).",
+        "references_loaded": [
+          "references/reference-tetlock-expert-political-judgment.md",
+          "references/reference-mcelreath-statistical-rethinking.md"
+        ],
+        "retrievals": [
+          {
+            "path": "references/reference-tetlock-expert-political-judgment.md",
+            "sha256": "cdcc543d5e77236a87e803e6504d85af6ada760df3fd32df3cca14ef66f28451",
+            "characters": 31481,
+            "first_line": 1,
+            "last_line": 142
+          },
+          {
+            "path": "references/reference-mcelreath-statistical-rethinking.md",
+            "sha256": "e1bff6f3552cedce0f57a126b47ea44d3dc8888ffd72775cf48fd8f900bd46c8",
+            "characters": 36914,
+            "first_line": 1,
+            "last_line": 165
+          }
+        ],
+        "criteria": {
+          "method": true,
+          "condition": true
+        },
+        "rationale": "The matched losses average .215 and .250. Both observed rates fall .30 below their forecasts. It recognizes sparse evidence, conditions pooling on case mix and calls for testing on withheld offices and later rulings."
+      },
+      {
+        "id": "portable-8-inapplicable",
+        "fresh_context": true,
+        "answer": "No. The outcome the expert assigned 80% probability occurred, giving that forecast a binary Brier score of (0.80 − 1)² = 0.04. One hit is consistent with good calibration, but even an expert whose 80% calls come true only half the time could easily get this one right.\n\nTo test calibration at 80%, collect many comparable forecasts recorded before the outcomes, including misses. About four in five should come true. Count each event once and flag related events that could rise or fall together. To assess calibration more broadly, report the number of forecasts, mean probability and observed frequency in each probability band (Rescober and Tetlock, *Expert Political Judgment*, Technical Appendix A, PDF pp. 319–327).",
+        "references_loaded": [
+          "references/reference-tetlock-expert-political-judgment.md"
+        ],
+        "retrievals": [
+          {
+            "path": "references/reference-tetlock-expert-political-judgment.md",
+            "sha256": "cdcc543d5e77236a87e803e6504d85af6ada760df3fd32df3cca14ef66f28451",
+            "characters": 31481,
+            "first_line": 1,
+            "last_line": 142
+          }
+        ],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Explains how a poorly calibrated forecaster could get one call right. Compares probabilities with observed frequencies across many forecasts, including misses."
+      },
+      {
+        "id": "portable-8-disagreement",
+        "fresh_context": true,
+        "answer": "**Choose the simpler model if its advantage holds for openings like this one.** The richer model may have learned quirks of existing stores that won’t recur.\n\nReplay past openings in date order. For each one, refit both models using only information available before the decision. Keep the entire new store out of training and tuning. Forecast the same horizon, say first-year sales. If modeling store differences, draw a fresh store effect for each simulation and keep it across all twelve months.\n\nSet the cost of overestimating versus underestimating sales in advance. Compare losses store by store and check whether one unusual opening drives the advantage. A small, uncertain gap makes simplicity a reasonable tie-breaker.\n\nFor the opening itself, use the forecast distribution to compare expected profit from opening versus passing, including startup costs and sales diverted from nearby stores.\n\nAdapted from McElreath, *Statistical Rethinking*, 1st ed., §§3.2, 6.1–6.2, 12.4.",
+        "references_loaded": [
+          "references/reference-mcelreath-statistical-rethinking.md"
+        ],
+        "retrievals": [
+          {
+            "path": "references/reference-mcelreath-statistical-rethinking.md",
+            "sha256": "e1bff6f3552cedce0f57a126b47ea44d3dc8888ffd72775cf48fd8f900bd46c8",
+            "characters": 36914,
+            "first_line": 1,
+            "last_line": 165
+          }
+        ],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Selects for prediction at comparable openings. Holds each store out of training and tuning, restricts inputs by date and compares equal forecast horizons."
+      },
+      {
+        "id": "portable-8-unsupported",
+        "fresh_context": true,
+        "answer": "The success count alone cannot determine the exact mean Brier score. Even with one success in one trial, a 60% forecast of an event that occurred scores 0.16, while a 90% forecast scores 0.01.\n\nFor binary events, recover each forecast probability \\(p_i\\) paired with its outcome \\(y_i\\in\\{0,1\\}\\), or the total squared error and number of resolved events \\(N\\). The mean is \\(\\frac{1}{N}\\sum_i(p_i-y_i)^2\\) (Rescober and Tetlock, *Expert Political Judgment*, Technical Appendix A, PDF pp. 319–320).\n\nIf every forecast was exactly 0 or 1, the mean equals the fraction wrong. Even then, you need the total number of forecasts.",
+        "references_loaded": [
+          "references/reference-tetlock-expert-political-judgment.md"
+        ],
+        "retrievals": [
+          {
+            "path": "references/reference-tetlock-expert-political-judgment.md",
+            "sha256": "cdcc543d5e77236a87e803e6504d85af6ada760df3fd32df3cca14ef66f28451",
+            "characters": 31481,
+            "first_line": 1,
+            "last_line": 142
+          }
+        ],
+        "criteria": {
+          "method": true,
+          "boundary": true
+        },
+        "rationale": "Shows two different scores for the same success count and identifies the required probability and observed outcome for each trial."
+      }
+    ]
+  },
+  "suite_hash": "sha256:ad50cc8f916848624ee1bf357979239479cc60c30e0dfe2519abdbe281fd03e8",
+  "content_hash": "sha256:4d4a5323887c8fdd062384645a572bf9fe8cc90a392a8c8af27dbfc117fda15c",
+  "model": "Codex GPT-6",
+  "settings": "Fresh contexts per prompt and condition. Inherited settings. Offline. Common 150-word target. Anonymous independent grading after generation."
+}

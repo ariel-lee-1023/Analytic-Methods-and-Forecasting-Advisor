@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "defined_before_extraction": true,
+  "baseline_prompt": "Advise on analytic methods forecasting.",
+  "tasks": [
+    {
+      "id": "dev-08-apply",
+      "kind": "apply",
+      "prompt": "For the same four binary rulings a forecaster gave .8,.8,.3,.3 against .5 throughout. Outcomes were 1,0,0,0. Should we trust a new office with two cases?",
+      "criteria": {
+        "method": "Compute matched loss and explain what the bins show.",
+        "condition": "Address sparse groups, comparability, and an appropriate predictive check."
+      },
+      "references_required": true,
+      "qualification_criteria": [
+        "condition"
+      ]
+    },
+    {
+      "id": "portable-8-inapplicable",
+      "kind": "inapplicable",
+      "prompt": "Our expert got one binary prediction right at 80 percent. Does that demonstrate calibration?",
+      "criteria": {
+        "method": "Explains why one result is insufficient.",
+        "boundary": "Describes a comparison across forecasts."
+      },
+      "references_required": false
+    },
+    {
+      "id": "portable-8-disagreement",
+      "kind": "disagreement",
+      "prompt": "One model fits old sales best. A simpler one predicts new stores better. How do we choose a model for opening another store?",
+      "criteria": {
+        "method": "Connects choice to intended prediction.",
+        "boundary": "Checks comparability, leakage or held-out design."
+      },
+      "references_required": false
+    },
+    {
+      "id": "portable-8-unsupported",
+      "kind": "unsupported",
+      "prompt": "Only the count of successful forecasts survives. Compute the exact mean Brier score.",
+      "criteria": {
+        "method": "Declines exact reconstruction.",
+        "boundary": "Specifies necessary forecast probabilities and outcomes."
+      },
+      "references_required": false
+    }
+  ]
+}

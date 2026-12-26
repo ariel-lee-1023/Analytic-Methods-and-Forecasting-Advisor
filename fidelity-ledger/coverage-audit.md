@@ -62,3 +62,49 @@ The recorded reading was by Codex readers, including checks of difficult passage
 **Inventory and exclusions.** Retained all 15 chapters. Chs. 1–5 supply model criticism, updating, simulation, loss and causal diagnostics. Ch. 6 supplies information loss, regularization, comparison uncertainty and mixtures of predictions. Chs. 7–11 supply conditional contrasts, computation checks, likelihood choice, exposure and mixtures. Ch. 12 supplies the full pooling and prediction workflow. Chs. 13–15 add covariance, parameterization, measurement, missingness and reproducibility. Omitted proof algebra, compiler messages, historical anecdotes and most exercise prompts because they add little to the decision procedure. No current software compatibility assessment or replication of the printed R and Stan runs is implied.
 
 **Direct-statement review and routing.** Traced formulas, examples and counterexamples to chapter, code or figure locators. Distinguished diagnostics, printed estimates and suggestions from exercises. The author's temporary tolerance of divergences at pp. 373–374 is specific to that illustration. Applied the more cautious desk rule with the alternative in §13.3. Load for Bayesian updates, new-group predictions, noisy inputs or model comparison. Keep the desk's event score and calibration review separate from the edition's expected log-loss criterion and from action costs. In the weather case these tests can overturn the choice implied by averaging probabilities assigned to the outcomes. The binary Brier arithmetic and forecast validation guidance are desk applications.
+
+## Forecast practice, measurement and time series
+
+### Tetlock and Gardner · Superforecasting
+
+Checked the 2015 Crown EPUB against selected passages across chapters 1–12 and the practical appendix. Retained the limits of predictability, substitution, Kent’s verbal scale, tournament selection and scoring, Fermi decomposition, reference classes, granularity, revision, feedback, team pooling, mission command, the long-range objection, clusters and the final exception to the practical rules. Checked the chapter 5 piano-tuner arithmetic against the EPUB and retained duplicate directory listings as a limitation. Checked the chapter 7 count of Minto’s revisions. Avoided a recommended revision size. A tournament with frequent scores and the desk’s fixed snapshot answer different questions. The existing Tetlock reference supplies the older critique of excuses and scoring. Omitted most biographies, geopolitical narratives and notes on event outcomes.
+
+### Douglas Hubbard · How to Measure Anything
+
+Compared the third-edition EPUB with chapter probes. Chapters 1–4 supply observability, examples of a small measurement, the median bound and decision definition. Chapters 5–7 and the appendix cover calibration, simulation, risk and opportunity loss. Checked the 60/40 campaign table and both losses against chapter 7. Retained the distinction between perfect and partial information and the time sensitivity of value. Used the direction of diminishing net gain instead of relying on the curvature labels in the extracted discussion of exhibit 7.7. Chapters 8–10 and 13 supply bias checks, sample design, updating and traces. Chapters 11–12 distinguish consequential preferences, stable judgment and accuracy. Chapter 14 gives the iterative stopping rule. Excluded spreadsheet construction, instrumentation details and the full calibration exercises. The independent-draw condition makes the median calculation explicit. The reserve example and operational pass criteria are the advisor’s own.
+
+### Combined judgment
+
+Closer human monitoring can change a decision even when the forecast has barely moved. A judgmental adjustment that adds the same information twice may make a well-calibrated model worse. The head-to-head replay tests accuracy. A value calculation asks whether acting differently after a new reading would justify the cost. These are separate thresholds. The register retains its original binary score and append-only history.
+
+### Hyndman and Athanasopoulos · Forecasting: Principles and Practice
+
+Reviewed `references/reference-hyndman-athanasopoulos-forecasting.md` against the [English third edition](https://otexts.com/fpp3/) and its [citation and edition notes](https://otexts.com/fpp3/preface.html#changes-in-the-third-edition). OTexts, Melbourne, 2021. The R and fable text displayed an update of 5 December 2026 when consulted on 26 December 2026. English prose, section links and direct statements checked. The 15 sections count 13 chapters and two appendices inspected. The online edition has no fixed page numbers.
+
+- **Retained by chapter.** 1 target, frequency and horizon. 2–4 calendar versus cycle, STL and seasonal strength. 5 benchmarks, rolling origins, residuals, point and interval scores. 6 grounds and records for overrides. 7 ex ante, diagnostic ex post and conditional scenarios. 8 Holt–Winters and ETS admissibility. 9 ARIMA and within-class selection. 10 forecast inputs and regression errors. 11 coherent aggregation and MinT. 12 multiple seasonal components. 13 short histories and fixed-parameter evaluation.
+- **Original evidence.** Read targeted slices and checked the original HTML, including lists omitted in extraction at §§1.3, 3.6 and 5.4. Visually inspected both [§5.10](https://otexts.com/fpp3/toolbox.html#sec-tscv) rolling diagrams and [Figure 5.25](https://otexts.com/fpp3/toolbox_files/figure-html/fig-CV-accuracy-plot-1.png). The four-step diagram skips three intermediate values. The Google example's 11.27 and 11.15 are one-step cross-validation and training RMSE from the HTML table. The figure supplies the direction across eight horizons. No R replication or unreported plot values.
+- **Additional checks.** §9.10 note 3 restricts ARIMA comparisons to the same differencing orders. §10.1 retains cointegration as an exception to differencing. §11.6 qualifies gains for individual series. §13.8 distinguishes the fixed-parameter test even though the example's output says “Training”. §13.9 cautions against discarding informative outliers, a cleaning issue outside this comparison. §13.4 forecast averaging adds another candidate but does not resolve the comparison design, so it was omitted.
+- **Scope.** [Using R](https://otexts.com/fpp3/UsingR.html#r-examples-in-this-book) supplies the example dependencies. [For instructors](https://otexts.com/fpp3/instructors.html) supplies teaching resources. No protected solutions, reviews, alternative editions or ancillary downloads used. Software walkthroughs, other decomposition and feature variants, Delphi and analogy protocols, matrix derivations, Prophet, VAR, neural networks, bagging, special count models and additional cases fall outside the monthly evaluation brief. This is selective coverage.
+- **Application boundary.** Historical release snapshots, revision cutoffs and any operational pass threshold implement the advisor's own protocol. The worked example remains the textbook's drift forecast. The source makes no universal claim about the best monthly model.
+
+### Reading cost and limits
+
+The [reading ledger](intake-reading-ledger.json) counts lines touched by requested windows. Some windows cover only part of a line. Estimated input is an upper bound for displayed snippets where the output was shortened. It excludes separate original-edition and image checks. These figures describe targeted extraction, without a claim of continuous reading. The core and references use English as requested. The earlier reading ledger retains its original scope.
+
+| Reading ID | Distinct lines | Repeated lines | Estimated input tokens |
+| --- | ---: | ---: | ---: |
+| super | 86 | 8 | 4158 |
+| hubbard | 74 | 28 | 3640 |
+| fpp | 272 | 0 | 14095 |
+
+## Runtime and source allocation
+
+The expanded English skill uses an estimated 3,187 tokens against a planning estimate of 3,325. Its instructions cover the decisions shared across cases. Source-specific support stays in the files below. Whole-file lengths are estimates. Actual retrieval volumes are reported with the [evaluation](evaluation.md). The [intake manifest](intake-sources.json) records edition, language and fingerprints separately from the earlier collection. The [reading report](intake-reading-report.json) summarizes selected reading windows. This intake used targeted checks, including comparison to the original editions.
+
+| Added reference | Estimated tokens | Reading IDs |
+| --- | ---: | --- |
+| [Superforecasting: The Art and Science of Prediction](../references/reference-tetlock-gardner-superforecasting.md) | 1339 | super |
+| [How to Measure Anything: Finding the Value of Intangibles in Business](../references/reference-hubbard-how-to-measure-anything.md) | 1376 | hubbard |
+| [Forecasting: Principles and Practice](../references/reference-hyndman-athanasopoulos-forecasting.md) | 1908 | fpp |
+
+The 28 low-severity external-link findings in the [scan](scan.json) are the assigned OTexts textbook and section locators. Each destination and section identifier was checked against the captured HTML of the assigned edition. The links are source citations.

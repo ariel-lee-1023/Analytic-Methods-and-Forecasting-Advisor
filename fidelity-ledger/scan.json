@@ -1,4 +1,229 @@
 {
   "SKILL.md": [],
-  "references": []
+  "references": [
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 3,
+      "excerpt": "https://otexts.com/fpp3/"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 9,
+      "excerpt": "https://otexts.com/fpp3/intro.html#determining-what-to-forecast"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 9,
+      "excerpt": "https://otexts.com/fpp3/intro.html#sec-perspective"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 15,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#training-and-test-sets"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 16,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#sec-simple-methods"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 17,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#sec-tscv"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 18,
+      "excerpt": "https://otexts.com/fpp3/practical.html#sec-training-test"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 22,
+      "excerpt": "https://otexts.com/fpp3/regression.html#sec-forecasting-regression"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 22,
+      "excerpt": "https://otexts.com/fpp3/dynamic-regression.html#forecasting"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 24,
+      "excerpt": "https://otexts.com/fpp3/judgmental.html#sec-judgmental-principles"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 24,
+      "excerpt": "https://otexts.com/fpp3/judgmental.html#sec-judgmental-adjustments"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 28,
+      "excerpt": "https://otexts.com/fpp3/graphics.html#sec-tspatterns"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 28,
+      "excerpt": "https://otexts.com/fpp3/decomposition.html#sec-stl"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 28,
+      "excerpt": "https://otexts.com/fpp3/features.html#sec-stlfeatures"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 29,
+      "excerpt": "https://otexts.com/fpp3/exponential-smoothing.html#sec-holt-winters"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 29,
+      "excerpt": "https://otexts.com/fpp3/exponential-smoothing.html#sec-ets-estimation"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 29,
+      "excerpt": "https://otexts.com/fpp3/advanced.html#sec-complexseasonality"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 30,
+      "excerpt": "https://otexts.com/fpp3/arima.html#sec-non-seasonal-arima"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 30,
+      "excerpt": "https://otexts.com/fpp3/dynamic-regression.html#estimation"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 31,
+      "excerpt": "https://otexts.com/fpp3/hierarchical-forecasting.html#sec-reconciliation"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 31,
+      "excerpt": "https://otexts.com/fpp3/hierarchical-forecasting.html#sec-prison"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 35,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#sec-tscv"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 39,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#sec-diagnostics"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 40,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#sec-accuracy"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 41,
+      "excerpt": "https://otexts.com/fpp3/toolbox.html#winkler-score"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 42,
+      "excerpt": "https://otexts.com/fpp3/arima.html#sec-arima-ets"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 42,
+      "excerpt": "https://otexts.com/fpp3/practical.html#sec-long-short-ts"
+    },
+    {
+      "severity": "LOW",
+      "rule": "external-link",
+      "why": "links off to a host the distillation did not need",
+      "file": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "line": 44,
+      "excerpt": "https://otexts.com/fpp3/UsingR.html#r-examples-in-this-book"
+    }
+  ]
 }

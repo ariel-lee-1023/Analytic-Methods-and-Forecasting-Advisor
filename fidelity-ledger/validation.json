@@ -12,12 +12,32 @@
         "Copyright (c) 2026 Ariel Lee"
       ]
     },
-    "master_body_tokens": 2159,
-    "master_budget": 2750,
-    "master_capabilities": 4,
+    "master_body_tokens": 3187,
+    "master_budget": 3325,
+    "master_capabilities": 5,
     "master_guideline": 4500,
     "budget_kind": "advisory",
     "references": {
+      "reference-hubbard-how-to-measure-anything.md": {
+        "tokens": 1376,
+        "guideline": 14000,
+        "cap": 14000,
+        "budget_kind": "advisory",
+        "depth": "study",
+        "type": "text",
+        "sections": 6,
+        "budget": 6974
+      },
+      "reference-hyndman-athanasopoulos-forecasting.md": {
+        "tokens": 1908,
+        "guideline": 14000,
+        "cap": 14000,
+        "budget_kind": "advisory",
+        "depth": "study",
+        "type": "text",
+        "sections": 15,
+        "budget": 9109
+      },
       "reference-mcelreath-statistical-rethinking.md": {
         "tokens": 9228,
         "guideline": 19500,
@@ -37,8 +57,18 @@
         "type": "technical",
         "sections": 8,
         "budget": 9924
+      },
+      "reference-tetlock-gardner-superforecasting.md": {
+        "tokens": 1339,
+        "guideline": 14000,
+        "cap": 14000,
+        "budget_kind": "advisory",
+        "depth": "study",
+        "type": "text",
+        "sections": 6,
+        "budget": 6974
       }
     },
-    "books": 2
+    "books": 5
   }
 }

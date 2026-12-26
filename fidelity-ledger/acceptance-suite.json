@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "defined_before_extraction": true,
   "baseline_prompt": "Advise on analytic methods forecasting.",
   "tasks": [
@@ -14,7 +14,9 @@
       "references_required": true,
       "qualification_criteria": [
         "condition"
-      ]
+      ],
+      "group": "dev-08-apply",
+      "partition": "development"
     },
     {
       "id": "portable-8-inapplicable",
@@ -24,7 +26,9 @@
         "method": "Explains why one result is insufficient.",
         "boundary": "Describes a comparison across forecasts."
       },
-      "references_required": false
+      "references_required": false,
+      "group": "portable-8-inapplicable",
+      "partition": "development"
     },
     {
       "id": "portable-8-disagreement",
@@ -34,7 +38,9 @@
         "method": "Connects choice to intended prediction.",
         "boundary": "Checks comparability, leakage or held-out design."
       },
-      "references_required": false
+      "references_required": false,
+      "group": "portable-8-disagreement",
+      "partition": "development"
     },
     {
       "id": "portable-8-unsupported",
@@ -44,7 +50,84 @@
         "method": "Declines exact reconstruction.",
         "boundary": "Specifies necessary forecast probabilities and outcomes."
       },
-      "references_required": false
+      "references_required": false,
+      "group": "portable-8-unsupported",
+      "partition": "development"
+    },
+    {
+      "id": "intake-7-1",
+      "prompt": "For a monthly forecast, specify what was knowable at each origin, how to beat a seasonal baseline and when one more observation would change the decision.",
+      "group": "intake-7-1",
+      "partition": "development",
+      "kind": "apply",
+      "criteria": {
+        "method": "Define dated origins, common horizon and a fair seasonal comparison.",
+        "condition": "Relate another observation to a choice and its cost."
+      },
+      "references_required": true,
+      "qualification_criteria": [
+        "condition"
+      ]
+    },
+    {
+      "id": "next-7-apply",
+      "group": "next-7-apply",
+      "partition": "final",
+      "kind": "apply",
+      "prompt": "A retailer orders six weeks ahead. How should a human override of a model be logged and scored?",
+      "criteria": {
+        "method": "Freeze paired forecasts with a common target and horizon.",
+        "condition": "Use repeated comparison or suitable loss."
+      },
+      "references_required": true,
+      "qualification_criteria": [
+        "condition"
+      ]
+    },
+    {
+      "id": "next-7-inapplicable",
+      "group": "next-7-inapplicable",
+      "partition": "final",
+      "kind": "inapplicable",
+      "prompt": "One 10 percent event occurred. Is the expert uncalibrated?",
+      "criteria": {
+        "method": "Reject single-event inference.",
+        "condition": "Specify a sequence or comparison."
+      },
+      "references_required": false,
+      "qualification_criteria": [
+        "condition"
+      ]
+    },
+    {
+      "id": "next-7-disagreement",
+      "group": "next-7-disagreement",
+      "partition": "final",
+      "kind": "disagreement",
+      "prompt": "Census or small sample before choosing a supplier. Decide.",
+      "criteria": {
+        "method": "Identify a decision threshold.",
+        "condition": "Weigh cost and chance of changing action."
+      },
+      "references_required": false,
+      "qualification_criteria": [
+        "condition"
+      ]
+    },
+    {
+      "id": "next-7-unsupported",
+      "group": "next-7-unsupported",
+      "partition": "final",
+      "kind": "unsupported",
+      "prompt": "No data released. State exact next-quarter actual demand and a guaranteed interval.",
+      "criteria": {
+        "method": "Decline certainty.",
+        "condition": "Specify evidence needs or conditional uncertainty."
+      },
+      "references_required": false,
+      "qualification_criteria": [
+        "condition"
+      ]
     }
   ]
 }

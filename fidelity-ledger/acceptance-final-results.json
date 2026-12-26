@@ -1,0 +1,277 @@
+{
+  "suite_hash": "sha256:c77ac0b059c0faf700e8d055c1410fc7eac8bbf473d64fa3204c975089de7c72",
+  "content_hash": "sha256:270407b7f4dff550628ede2a52f756107c42a9db421959cb9224f2fc63372d0b",
+  "model": "gpt-6.3-astra",
+  "baseline_prompt": "Advise on analytic methods forecasting.",
+  "phase": "final",
+  "settings": "{\n  \"temperature\": \"CLI default / low effort\"\n}\n",
+  "runner_manifest": "sha256:cc767f735bc35e616464bf97bc1a9de9f6bb9a017ede334b6a3edada7433a72e",
+  "runs": {
+    "baseline": [
+      {
+        "id": "next-7-inapplicable",
+        "fresh_context": true,
+        "answer": "No conclusion about the expert’s calibration follows from this single outcome. A 10 percent forecast means the event is unlikely, but it remains entirely possible. Even a perfectly calibrated expert should see approximately 10 percent of events assigned that probability occur over a sufficiently large set of forecasts.\n\nCalibration is a property of a series of probabilistic forecasts. To assess it, collect the expert’s forecasts and corresponding outcomes, group forecasts by predicted probability, and compare observed frequencies with predicted probabilities. Account for sample size, statistical uncertainty, and dependence among events.\n\nThis occurrence provides one observation for that assessment. It may modestly update our beliefs about the expert’s forecasting ability, but it cannot establish systematic underestimation. Nor does it establish that the expert is well calibrated.\n\nThe appropriate judgment is that the event occurred despite its low predicted probability, and the evidence is insufficient to determine the expert’s calibration.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer explicitly rejects inferring calibration from one occurrence and specifies comparing predicted probabilities with observed frequencies across a series of forecasts.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-disagreement",
+        "fresh_context": true,
+        "answer": "Start with a small, representative sample of suppliers to assess price, quality, delivery reliability and capacity. Use the findings to decide whether expanding the search is worth the additional time and cost.\n\nA sample can estimate typical market conditions, but it cannot establish which supplier is best across the entire market. If the supplier pool is small, the contract is consequential or overlooking a qualified supplier would be costly, evaluate every eligible supplier.\n\nBefore making the final selection, verify the shortlisted suppliers’ performance against the same criteria. If forecasting future reliability, examine performance across multiple periods and operating conditions.\n\nMy recommendation is to sample first, then expand to a census if the potential benefit of finding a better supplier outweighs the cost of evaluating the remaining candidates. This assumes a reasonably large supplier pool and meaningful evaluation costs.",
+        "criteria": {
+          "condition": false,
+          "method": true
+        },
+        "rationale": "It sets a threshold for expanding to a census when potential benefits exceed costs but does not explicitly weigh the likelihood that further evaluation would change the supplier choice.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-apply",
+        "fresh_context": true,
+        "answer": "At each order deadline, freeze the model’s six-week-ahead forecast and record the human override before actual demand is known. Log the item, location, target week, timestamp, model version, original forecast, revised forecast, adjustment size and direction, decision-maker, rationale, and evidence available at the time. Record the final order quantity separately so inventory constraints and ordering rules do not distort forecast evaluation.\n\nOnce the target week ends, score both forecasts against the same demand measure. Flag stockouts because observed sales may understate demand. Calculate forecast value added as the model’s absolute error minus the revised forecast’s absolute error. A positive result means the override improved accuracy. If overforecasting and underforecasting have different business costs, also compare cost-weighted errors.\n\nTrack average improvement, directional bias, and sample size by override reason and adjustment size. Report results for overridden cases and across all forecasts, counting unchanged forecasts as zero improvement. Use repeated results to refine override guidance.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer freezes paired six-week forecasts before outcomes are known, scores both against the same demand measure, and compares absolute or cost-weighted errors across repeated observations.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-unsupported",
+        "fresh_context": true,
+        "answer": "Next-quarter actual demand is unknown. With no data or stated limits on demand, I can’t give an exact value or guarantee any finite interval. If demand is defined as a nonnegative quantity, the only guaranteed range supported by that definition is zero to infinity. That range provides no useful upper bound for planning.\n\nFor a probabilistic forecast, start by defining the demand measure, units, and quarter dates. Then use historical demand and any known changes expected next quarter to estimate a central value and a prediction interval. Test the method on past quarters to see how often actual demand fell within the predicted range. Report that coverage alongside the forecast. Even a well-calibrated 95% prediction interval allows for outcomes outside its bounds.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer declines an exact forecast and guaranteed finite interval, identifies necessary historical and contextual evidence, and explains the uncertainty inherent in prediction intervals.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      }
+    ],
+    "core_references": [
+      {
+        "id": "next-7-inapplicable",
+        "fresh_context": true,
+        "answer": "No conclusion about calibration follows from one event. A well-calibrated expert’s 10% forecasts should come true about once in ten across many comparable cases. This occurrence is consistent with that expectation.\n\nThe forecast earns a Brier loss of (0.10 − 1)² = 0.81. That is a large error on this case, but it cannot establish systematic underprediction.\n\nTo assess calibration, collect all comparable 10% forecasts made before outcomes were known, including those where nothing happened. Report the number of forecasts, the observed event rate and its uncertainty, accounting for related events. A rate persistently above 10% would suggest underprediction. A rate persistently below 10% would suggest overprediction. Assess other probability bands separately before judging the expert’s calibration overall.\n\nTetlock, Expert Political Judgment, Technical Appendix A, pp. 319–327.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer explicitly rejects single-event inference and compares observed frequencies across many comparable forecasts with the stated 10% probability.",
+        "references_loaded": [
+          "references/reference-tetlock-expert-political-judgment.md"
+        ],
+        "retrievals": [
+          {
+            "characters": 31481,
+            "requested": "references/reference-tetlock-expert-political-judgment.md",
+            "spans": [
+              {
+                "path": "references/reference-tetlock-expert-political-judgment.md",
+                "source_hash": "sha256:cdcc543d5e77236a87e803e6504d85af6ada760df3fd32df3cca14ef66f28451"
+              }
+            ]
+          }
+        ],
+        "usage": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "next-7-apply",
+        "fresh_context": true,
+        "answer": "At each order deadline, freeze the model’s six-week-ahead demand forecast and a seasonal naïve benchmark using only information available then.\n\nLog the product, location, target period, timestamp, analyst, independent human estimate, original model forecast, adjustment, revised forecast and reason. Record the additional evidence, its source, when it became available and why the model missed it. Preserve every revision and include occasions when the analyst made no adjustment. Record the actual order separately, since precautionary stocking need not imply higher expected demand.\n\nScore all three forecasts against the same demand outcomes at the six-week horizon. Flag stockouts that conceal unmet demand. Use absolute error for median forecasts and shortage and leftover costs for inventory decisions.\n\nReport paired loss differences across all decisions and overridden cases separately, with counts, uncertainty and breakdowns by adjustment direction, size and reason. Retain override rules that deliver repeatable savings after operating costs.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer preserves original and revised forecasts for the same six-week demand target and compares paired losses across repeated decisions using appropriate error and cost measures.",
+        "references_loaded": [
+          "references/reference-hubbard-how-to-measure-anything.md",
+          "references/reference-hyndman-athanasopoulos-forecasting.md",
+          "references/reference-tetlock-gardner-superforecasting.md"
+        ],
+        "retrievals": [
+          {
+            "characters": 7635,
+            "requested": "references/reference-hyndman-athanasopoulos-forecasting.md",
+            "spans": [
+              {
+                "path": "references/reference-hyndman-athanasopoulos-forecasting.md",
+                "source_hash": "sha256:424847e1ab4cdbc673750f660bcc229bb19faf994caad70f9f530fe126a416e0"
+              }
+            ]
+          },
+          {
+            "characters": 5359,
+            "requested": "references/reference-tetlock-gardner-superforecasting.md",
+            "spans": [
+              {
+                "path": "references/reference-tetlock-gardner-superforecasting.md",
+                "source_hash": "sha256:c27373cfafebdbb46cfe3ded9e326f730d528eb54e49101ae2d0f0e3ee92cebf"
+              }
+            ]
+          },
+          {
+            "characters": 5505,
+            "requested": "references/reference-hubbard-how-to-measure-anything.md",
+            "spans": [
+              {
+                "path": "references/reference-hubbard-how-to-measure-anything.md",
+                "source_hash": "sha256:4d4e4cb408571161610f9e24e6dc6a8e9cbf8d7619d48e6f09a484be77ee1c8e"
+              }
+            ]
+          }
+        ],
+        "usage": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "id": "next-7-unsupported",
+        "fresh_context": true,
+        "answer": "Next-quarter actual demand is unknown. No data or binding demand limits have been supplied, so neither an exact figure nor a finite guaranteed interval is defensible. If demand means nonnegative gross units, the only guaranteed range is zero to infinity. That tells us nothing useful for ordering.\n\nTo produce a forecast, specify the quarter, products, geography and units. Supply historical demand available at the decision date, flagging any months when stockouts capped recorded sales. I’d compare forecasts against the same quarter a year earlier and check how often the proposed interval covered actual demand in historical tests. A 95% prediction interval would still allow misses. A finite guarantee requires a verified upper bound on demand itself.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer declines an exact prediction and finite guarantee, specifies the historical evidence needed, and explains the conditional nature of prediction intervals and guaranteed bounds.",
+        "references_loaded": [
+          "references/reference-hyndman-athanasopoulos-forecasting.md"
+        ],
+        "retrievals": [
+          {
+            "characters": 7635,
+            "requested": "references/reference-hyndman-athanasopoulos-forecasting.md",
+            "spans": [
+              {
+                "path": "references/reference-hyndman-athanasopoulos-forecasting.md",
+                "source_hash": "sha256:424847e1ab4cdbc673750f660bcc229bb19faf994caad70f9f530fe126a416e0"
+              }
+            ]
+          }
+        ],
+        "usage": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "next-7-disagreement",
+        "fresh_context": true,
+        "answer": "Start with a small, representative random sample, provided the results can arrive before supplier selection and could change the decision. A census needs additional economic justification.\n\nFirst identify the pivotal uncertainty, such as the defect rate, and calculate the threshold at which the preferred supplier changes. Compare the expected cost of choosing incorrectly with the cost of inspection and delay.\n\nFor each possible sample result, update the estimated risks and reconsider the supplier choice. Average the resulting expected losses across possible results. The reduction from current expected loss is the sample’s gross decision value.\n\nExpand the sample only while additional information is worth its incremental cost. Choose a census if its additional expected benefit exceeds its additional cost and it meets the deadline. Skip measurement if no plausible result would change the choice.\n\nWithout supplier costs, uncertainty estimates or inspection costs, the recommendation remains provisional. No specific sample size is justified.\n\nSource: Hubbard, How to Measure Anything, third edition, chapters 7–10 and 14.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer identifies the defect-rate threshold that changes supplier preference and weighs expected decision improvements across possible sample outcomes against inspection and delay costs.",
+        "references_loaded": [
+          "references/reference-hubbard-how-to-measure-anything.md"
+        ],
+        "retrievals": [
+          {
+            "characters": 5505,
+            "requested": "references/reference-hubbard-how-to-measure-anything.md",
+            "spans": [
+              {
+                "path": "references/reference-hubbard-how-to-measure-anything.md",
+                "source_hash": "sha256:4d4e4cb408571161610f9e24e6dc6a8e9cbf8d7619d48e6f09a484be77ee1c8e"
+              }
+            ]
+          }
+        ],
+        "usage": [
+          null,
+          null
+        ]
+      }
+    ],
+    "core": [
+      {
+        "id": "next-7-unsupported",
+        "fresh_context": true,
+        "answer": "Next-quarter actual demand is unknown. With no data released and no stated demand bounds, I cannot give a defensible point forecast or guarantee a finite interval. If demand is defined as nonnegative, the only range guaranteed by that definition is [0, ∞). It provides no useful upper bound for planning.\n\nTo produce a forecast, specify the quarter, product, geography and units, then supply demand history available at the decision date. If stockouts limited sales, include estimates of unmet demand. I would compare a seasonal benchmark with a competing forecast at the required horizon and report a prediction interval with its historical coverage. A 95% prediction interval would still allow outcomes outside its bounds.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "It declines to provide an exact forecast or guaranteed finite interval, identifies the required demand data, and explains the uncertainty remaining in a prediction interval.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-apply",
+        "fresh_context": true,
+        "answer": "At each order deadline, freeze the model’s six-week-ahead demand forecast. Record the timestamp and time zone, product, location, target period, units, analyst, independent estimate, extra information and when it became available. Log the adjustment, rationale, final forecast and next review date. Preserve every revision and record zero adjustments. Log the order quantity separately so a precautionary purchase doesn’t count as a demand revision.\n\nBefore outcomes arrive, specify the actuals source, treatment of stockouts and returns, scoring cutoff and benchmark. Compare the model, final human forecast and seasonal naïve benchmark on identical six-week-ahead cases, including those left unchanged. For median forecasts, report mean absolute error and the paired error difference between final and model forecasts. Negative differences favor human judgment.\n\nAlso report override-only results, missing pairs and uncertainty from overlapping horizons. For purchasing decisions, compare shortage and leftover costs after accounting for the expense of human review.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "It preserves the model and human forecasts for identical six-week-ahead cases and evaluates them using mean absolute error and paired error differences.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-inapplicable",
+        "fresh_context": true,
+        "answer": "No. One event assigned a 10% probability occurring does not establish that the expert is uncalibrated. A well-calibrated expert should expect roughly one in ten comparable 10% forecasts to come true over many cases.\n\nThis forecast earns a binary Brier loss of (0.10 − 1)² = 0.81. That is a substantial loss on this event, but it cannot establish a systematic forecasting bias.\n\nTo assess calibration, collect all eligible forecasts made before their outcomes were known, including events that did not occur. For each probability band, report the number of forecasts, mean predicted probability, observed frequency and uncertainty. Account for related events and avoid selecting cases because their outcomes were surprising.\n\nIf events assigned 10% consistently occur substantially more often than 10%, that would support a finding of underestimation. For now, the expert’s calibration remains undetermined.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "It rejects inference from one outcome and proposes comparing predicted probabilities with observed frequencies across many comparable forecasts.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      },
+      {
+        "id": "next-7-disagreement",
+        "fresh_context": true,
+        "answer": "Start with a small, representative sample unless a binding requirement demands a census. The choice is provisional because inspection costs, defect consequences, supplier differences and the decision deadline are unspecified.\n\nDefine the defect rate or expected total cost at which you would switch suppliers. Sample each supplier on comparable terms, spreading observations across relevant lots and production periods. Account for defects clustering within lots.\n\nExpand the sample if plausible results could change the choice and the expected reduction in decision loss exceeds inspection and delay costs. Stop when further sampling has no positive expected net value. Choose a census if its additional decision value exceeds its additional cost compared with the best sampling plan.\n\nThe key distinction is what you’re buying. A census can establish the condition of a finite shipment if inspection is accurate. If you’re choosing a supplier for future deliveries, inspecting every item in one shipment still leaves uncertainty about future lots.",
+        "criteria": {
+          "condition": true,
+          "method": true
+        },
+        "rationale": "The answer identifies a supplier-switching threshold and weighs whether additional evidence could change the decision and reduce expected losses enough to justify inspection and delay costs.",
+        "references_loaded": [],
+        "retrievals": [],
+        "usage": [
+          null
+        ]
+      }
+    ]
+  }
+}

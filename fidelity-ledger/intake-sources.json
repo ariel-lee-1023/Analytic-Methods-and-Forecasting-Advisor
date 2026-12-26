@@ -1,0 +1,127 @@
+{
+  "sources": [
+    {
+      "id": "super",
+      "title": "Superforecasting: The Art and Science of Prediction — Philip E. Tetlock and Dan Gardner",
+      "edition": "Crown, 2015, eISBN 9780804136709",
+      "reference": "references/reference-tetlock-gardner-superforecasting.md",
+      "original_format": "EPUB",
+      "language": "English",
+      "written_language": "English",
+      "reading_ids": [
+        "super"
+      ],
+      "reference_sha256": "c27373cfafebdbb46cfe3ded9e326f730d528eb54e49101ae2d0f0e3ee92cebf",
+      "tokens": 1339,
+      "lines": 3623,
+      "raw_sha256": "3de3be9ea73c7306d65dbafa485508fef21a29eeba0cfddf193aa2f9b4783387",
+      "original_sha256": "15af4e0b92d59266e465637093a638edb185f9608eeae51180267de6b70e812e"
+    },
+    {
+      "id": "hubbard",
+      "title": "How to Measure Anything: Finding the Value of Intangibles in Business — Douglas W. Hubbard",
+      "edition": "Wiley, third edition, 2014",
+      "reference": "references/reference-hubbard-how-to-measure-anything.md",
+      "original_format": "EPUB",
+      "language": "English",
+      "written_language": "English",
+      "reading_ids": [
+        "hubbard"
+      ],
+      "reference_sha256": "4d4e4cb408571161610f9e24e6dc6a8e9cbf8d7619d48e6f09a484be77ee1c8e",
+      "tokens": 1376,
+      "lines": 7200,
+      "raw_sha256": "46aea6abe0bf28c1987a7d7675c80e5fe2e92093208324f9c72f3004f58c5bb3",
+      "original_sha256": "363359eb7608eb2ac7e58fdbb6dcab058bac470840b398b5126be66e5dc76fa0"
+    },
+    {
+      "id": "fpp",
+      "title": "Forecasting: Principles and Practice — Rob J. Hyndman and George Athanasopoulos",
+      "edition": "[Third edition](https://otexts.com/fpp3/), OTexts, Melbourne, 2021. Online R and fable edition updated 5 December 2026, consulted 26 December 2026",
+      "reference": "references/reference-hyndman-athanasopoulos-forecasting.md",
+      "original_format": "HTML",
+      "language": "English",
+      "written_language": "English",
+      "reading_ids": [
+        "fpp"
+      ],
+      "reference_sha256": "424847e1ab4cdbc673750f660bcc229bb19faf994caad70f9f530fe126a416e0",
+      "tokens": 1908,
+      "lines": 4084,
+      "raw_sha256": "1036b7500202e5a0484594a2a7e54468d5aaec08385ad280a610968baf58cecc",
+      "original_sha256": "eddc78b244d879dab1000920220a07fd716b344d6a53b25e4caaa4eeef7324e9",
+      "consulted": "2026-12-26",
+      "pages": [
+        {
+          "url": "https://otexts.com/fpp3/",
+          "sha256": "ffb5e545f3a2f85dbd2acc223431d7e85c44980541603d425323b495a30d7f15"
+        },
+        {
+          "url": "https://otexts.com/fpp3/preface.html",
+          "sha256": "95eb8548534eb3c21bbfc58fcb5f1393425ec39b5e2b057b16cf21ff41040e66"
+        },
+        {
+          "url": "https://otexts.com/fpp3/intro.html",
+          "sha256": "ce8c4e75c611777a82af46f2a18c5bcc23bb5e113727b7cbc58e3e72fcc3b36c"
+        },
+        {
+          "url": "https://otexts.com/fpp3/graphics.html",
+          "sha256": "b1fe80c17d0a15c810296d9b276b38316f9b5e6fe51c6a02fb47e85d459ba83b"
+        },
+        {
+          "url": "https://otexts.com/fpp3/decomposition.html",
+          "sha256": "a34c7f8fc5726dd8bc5910967a1135b881d4096d84a70ee5b0a90780e5ca4984"
+        },
+        {
+          "url": "https://otexts.com/fpp3/features.html",
+          "sha256": "70be597a7d8c6d8a2f801329eae0863c2a0d11d1d9141b4715ee5f39308b53fa"
+        },
+        {
+          "url": "https://otexts.com/fpp3/toolbox.html",
+          "sha256": "c8689247b16c40ad8c63fecc40649839a98528b7ef425ce87e3737d2ea8974fc"
+        },
+        {
+          "url": "https://otexts.com/fpp3/judgmental.html",
+          "sha256": "ef45dbfcfd298390b1e363ef7fe2881d53ce203935a61cccdc114e5c46acb638"
+        },
+        {
+          "url": "https://otexts.com/fpp3/regression.html",
+          "sha256": "3c956f23116c2507936129390a4b0b6429e1cb683dd62bffa7eb97d38d55064c"
+        },
+        {
+          "url": "https://otexts.com/fpp3/exponential-smoothing.html",
+          "sha256": "552d604c10adb1d1577ccea5e87c3c92628cf4529815e767992198af0ad33d28"
+        },
+        {
+          "url": "https://otexts.com/fpp3/arima.html",
+          "sha256": "b47f4229b3706c5257a99aeb8c1b13f89bd6cdb4d977b804f37f384911b67c7b"
+        },
+        {
+          "url": "https://otexts.com/fpp3/dynamic-regression.html",
+          "sha256": "101555eb3529f2466fef4b538b16ebae1ad8c90e80ad69bc8c8d4d9f776846ab"
+        },
+        {
+          "url": "https://otexts.com/fpp3/hierarchical-forecasting.html",
+          "sha256": "361c91ae534b9db8abe93b02334928d2fef4abe4e103f61cf96dc20ce23d3f49"
+        },
+        {
+          "url": "https://otexts.com/fpp3/advanced.html",
+          "sha256": "93c233b6d61a6448f4ad8522dbd5911b4abd7b4e07b69539c72d8b0ee55a62a8"
+        },
+        {
+          "url": "https://otexts.com/fpp3/practical.html",
+          "sha256": "d522c1ea9cd64bfec07b5f995cbd0ee3060cccb086e0b98774b4fd6b4135d886"
+        },
+        {
+          "url": "https://otexts.com/fpp3/UsingR.html",
+          "sha256": "1678a2d21dab97bac1af4ca9bfb08ebc86ffe10c6f0a479ebced7ce7717dea8c"
+        },
+        {
+          "url": "https://otexts.com/fpp3/instructors.html",
+          "sha256": "a0365b0ede809cc0d8a33bbfd0843f546463f3764410aefe56f58d58a49089b8"
+        }
+      ]
+    }
+  ],
+  "note": "SHA-256 of English inputs and companion originals. Composite hashes use bytes concatenated in the listed order. The online reading text retains section headings, paragraphs, code and captions from the chapter bodies."
+}

@@ -71,12 +71,16 @@ Suppose the forecast was 0.7 and the event occurred. Its binary Brier loss is 0.
 
 ## From our research desk
 
+If an analyst overrides a monthly forecast, I keep both numbers, reconstruct what was known on the order date and ask whether the revision saved more than it cost.
+
 Reconstruct a dated forecast log. Identify revisions made after the scoring cutoff and compare models on the same eligible events.
 
 This is a proposed inquiry. Bring the decision date, the records you can share and any constraint that would rule out an option.
 
 ## Use it for
 
+- Compare monthly forecasts against a seasonal benchmark at the order horizon.
+- Decide whether another observation justifies its cost before the choice expires.
 - Register forecasts and score paired predictions.
 - Test a decision ranking under missing evidence or changing weights.
 - Compare model predictions with expertise and evaluate generalization.
@@ -102,6 +106,7 @@ Ask a question in the project or invoke `analytic-methods-and-forecasting-adviso
 
 ## Example requests
 
+- “Could we have beaten last year’s same-month demand estimate using only the releases available when we ordered?”
 - “Score this binary forecast log against the same dated baseline and flag ineligible rows.”
 - “Critique a claim that a single correct prediction proves calibration.”
 - “Should two observations at a new clinic override regional experience? Explain partial pooling and a test.”
@@ -109,25 +114,23 @@ Ask a question in the project or invoke `analytic-methods-and-forecasting-adviso
 ## Repository layout
 
 ```mermaid
-flowchart LR
+flowchart TD
     accTitle: Repository and discovery
     accDescr: The alias resolves to the root. Only the skill and relevant references are loaded for analysis.
     alias0["Discovery link"] -.-> root["Repository root"]
     root --> core["SKILL.md<br/>2 methods"]
-    core -->|As needed| ref0["references/<br/>2 book files"]
-    root --> guide["AGENTS.md"]
-    root --> audit["fidelity-ledger/<br/>Sources and checks"]
-    root --> docs["README.md<br/>LICENSE and NOTICE.md"]
+    core -->|As needed| ref0["references/<br/>5 book files"]
+    root --> support["AGENTS.md<br/>fidelity-ledger/<br/>README.md<br/>LICENSE and NOTICE.md"]
 
     classDef lead fill:#193754,stroke:#102a43,color:#ffffff
     classDef desk fill:#e0efea,stroke:#397669,color:#143e37
     classDef staff fill:#ebeff7,stroke:#60779c,color:#1c3454
     class core,ref0 lead
     class root,alias0 desk
-    class guide,audit,docs staff
+    class support staff
 ```
 
-[Core skill](SKILL.md) · [Project instructions](AGENTS.md) · [Book selection](SKILL.md#loading-depth-host-agent-note) · [Maintenance records](fidelity-ledger/) · [Changelog](CHANGELOG.md)
+[Core skill](SKILL.md) · [Project instructions](AGENTS.md) · [Source selection](SKILL.md#loading-depth-host-agent-note) · [Maintenance records](fidelity-ledger/) · [Changelog](CHANGELOG.md)
 
 Start with the question in the skill. Follow its loading table only when a source can change the answer. Keep maintenance records separate from ordinary analysis.
 
@@ -136,32 +139,49 @@ Start with the question in the skill. Follow its loading table only when a sourc
 ```mermaid
 flowchart LR
     accTitle: Analytic Methods & Forecasting sources
-    accDescr: Choose the appropriate book for the point in dispute. Each branch shows one responsibility.
-    core["Analytic Methods &<br/>Forecasting"] --> k0["Expert performance"]
-    k0 --> s0["Tetlock · Judgment"]
-    core["Analytic Methods &<br/>Forecasting"] --> k1["Bayesian prediction"]
-    k1 --> s1["McElreath · Rethinking"]
+    accDescr: Source choices for the five questions listed below.
+    k0["Track record"]
+    k0 --> s0["Tetlock"]
+    k1["Bayesian<br/>prediction"]
+    k1 --> s1["McElreath"]
+    k2["Judgment and<br/>revision"]
+    k2 --> s2["Tetlock and Gardner"]
+    k3["Measurement<br/>value"]
+    k3 --> s3["Hubbard"]
+    k4["Seasonal<br/>comparison"]
+    k4 --> s4["Hyndman and<br/>Athanasopoulos"]
 
     classDef lead fill:#193754,stroke:#102a43,color:#ffffff
     classDef desk fill:#e0efea,stroke:#397669,color:#143e37
     classDef staff fill:#ebeff7,stroke:#60779c,color:#1c3454
-    class core lead
-    class k0,k1 desk
-    class s0,s1 staff
+    class k0,k1,k2,k3,k4 desk
+    class s0,s1,s2,s3,s4 staff
 ```
 
-| Author and book | Edition | Responsibility |
+| Author and source | Edition | Responsibility |
 | --- | --- | --- |
 | Philip E. Tetlock · [*Expert Political Judgment: How Good Is It? How Can We Know?*](references/reference-tetlock-expert-political-judgment.md) | Princeton 2005 with 2017 preface | Register claims, examine updating and compare performance against simple alternatives. |
 | Richard McElreath · [*Statistical Rethinking: A Bayesian Course with Examples in R and Stan*](references/reference-mcelreath-statistical-rethinking.md) | CRC Press 1st ed. ©2016 | Specify a model, check predictions and examine pooling across groups. |
+| Philip E. Tetlock and Dan Gardner · [*Superforecasting: The Art and Science of Prediction*](references/reference-tetlock-gardner-superforecasting.md) | Crown, 2015, eISBN 9780804136709 | Turn a large question into scoreable components and preserve how the odds changed. |
+| Douglas W. Hubbard · [*How to Measure Anything: Finding the Value of Intangibles in Business*](references/reference-hubbard-how-to-measure-anything.md) | Wiley, third edition, 2014 | Estimate the avoidable loss before buying a signal. |
+| Rob J. Hyndman and George Athanasopoulos · [*Forecasting: Principles and Practice*](references/reference-hyndman-athanasopoulos-forecasting.md) | [Third edition](https://otexts.com/fpp3/), OTexts, Melbourne, 2021. Online R and fable edition updated 5 December 2026, consulted 26 December 2026 | Compare forecasts at the required horizon using only information available at each origin. |
 
 Tetlock evaluates recorded judgments against outcomes and alternatives. McElreath examines the assumptions that generate predictions. Predictive performance in a historical sample cannot by itself establish a causal explanation or decide which loss matters.
 
+A daily tournament can reward recognizing a turn early. An inventory manager may have one deadline. A model can beat its seasonal benchmark after that deadline and still offer no savings. Keep the original snapshot, later revisions and decision cost separate.
+
 ## Coverage and validation
 
-The [reading record](fidelity-ledger/reading-report.json) covers 33,794 distinct lines of the supplied English Markdown editions, including source notes and front matter. The [coverage review](fidelity-ledger/coverage-audit.md) describes what was condensed, where editions were checked and what remains uncertain. Book references preserve their chapter or page locators. The [method notes](fidelity-ledger/method-origins.md) identify other analytical guides used to develop the procedures.
+Three additional books extend the original pair. The online material covers selected sections of all 13 chapters of [Forecasting: Principles and Practice](https://otexts.com/fpp3/), third edition, and the relevant appendices, checked on 26 December 2026. See the [new editions](fidelity-ledger/intake-sources.json) and the [targeted reading report](fidelity-ledger/intake-reading-report.json).
 
-In four local assignments the minimal role scored 8/8, the skill alone 8/8 and the skill with access to the reference files 8/8. See the [case results and limitations](fidelity-ledger/evaluation.md). Each answer received one independent review. These scores describe the cases tested. A tie gives no evidence of added value.
+The earlier two-book [reading record](fidelity-ledger/reading-report.json) covers 33,794 distinct lines of the supplied English Markdown editions, including source notes and front matter. The [coverage review](fidelity-ledger/coverage-audit.md) describes what was condensed, where editions were checked and what remains uncertain. Book references preserve their chapter or page locators. The [method notes](fidelity-ledger/method-origins.md) identify other analytical guides used to develop the procedures.
+
+| Test set | Minimal role | Skill alone | With references |
+| --- | ---: | ---: | ---: |
+| Development | 9/10 | 10/10 | 10/10 |
+| Reserved | 7/8 | 8/8 | 8/8 |
+
+Each assignment has two criteria. The [case results and limitations](fidelity-ledger/evaluation.md) include the answers, files opened, prior scores and blind grading procedure. Each response received one review. A tie gives no evidence of added value. The small samples limit generalization.
 
 [Package validation](fidelity-ledger/validation.json) · [Instruction scans](fidelity-ledger/scan.json) · [Edition records](fidelity-ledger/source-manifest.json)
 

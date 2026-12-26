@@ -1,0 +1,26 @@
+{
+  "super": {
+    "unique_lines": 86,
+    "repeated_lines": 8,
+    "input_tokens": 4158,
+    "unresolved": [],
+    "coverage_fraction": 0.02373723433618548,
+    "budget_alert": false
+  },
+  "hubbard": {
+    "unique_lines": 74,
+    "repeated_lines": 28,
+    "input_tokens": 3640,
+    "unresolved": [],
+    "coverage_fraction": 0.010277777777777778,
+    "budget_alert": false
+  },
+  "fpp": {
+    "unique_lines": 272,
+    "repeated_lines": 0,
+    "input_tokens": 14095,
+    "unresolved": [],
+    "coverage_fraction": 0.06660137120470128,
+    "budget_alert": false
+  }
+}
