@@ -1,0 +1,37 @@
+{
+  "sources": [
+    {
+      "id": "B16",
+      "title": "Expert Political Judgment: How Good Is It? How Can We Know?",
+      "language": "English",
+      "raw_sha256": "5ff528d9cafb83e2223976d120a893d0137a1c6a667d7e960969e94c397a2936",
+      "lines": 20721,
+      "bytes": 1018297,
+      "reference_sha256": "cdcc543d5e77236a87e803e6504d85af6ada760df3fd32df3cca14ef66f28451",
+      "tokens": 7870,
+      "original_sha256": "cc23cf0e6a4203150ba8ade84043accab95725c83a4e3bbfd42f1ca7fd8758a6",
+      "edition": "Princeton 2005 with 2017 preface",
+      "written_language": "English",
+      "reference": "references/reference-tetlock-expert-political-judgment.md",
+      "original_format": "PDF",
+      "reading_id": "16"
+    },
+    {
+      "id": "B17",
+      "title": "Statistical Rethinking — Richard McElreath",
+      "language": "English",
+      "raw_sha256": "beeab831833e1cedeea4a4627529a83709810f09cfe22736a43ece61a7fdc1a8",
+      "lines": 13073,
+      "bytes": 1327497,
+      "reference_sha256": "e1bff6f3552cedce0f57a126b47ea44d3dc8888ffd72775cf48fd8f900bd46c8",
+      "tokens": 9228,
+      "original_sha256": "73f686d7c492f5676ad150b5cb6566ae12e67470bf43a768728a024fd3be1fe4",
+      "edition": "CRC Press 1st ed. ©2016",
+      "written_language": "English",
+      "reference": "references/reference-mcelreath-statistical-rethinking.md",
+      "original_format": "PDF",
+      "reading_id": "17"
+    }
+  ],
+  "scope": "English study references. SHA-256 for supplied Markdown, original edition and reference. Historical source numbers retained. No books are distributed."
+}

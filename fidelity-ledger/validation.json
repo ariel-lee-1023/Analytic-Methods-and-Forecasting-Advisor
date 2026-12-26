@@ -1,0 +1,44 @@
+{
+  "errors": [],
+  "warnings": [],
+  "facts": {
+    "skill_root": ".",
+    "discovery_entry": ".agents/skills/analytic-methods-and-forecasting-advisor",
+    "layout": "published-repo",
+    "license": {
+      "spdx_id": "MIT",
+      "standard_text": true,
+      "copyright_notices": [
+        "Copyright (c) 2026 Ariel Lee"
+      ]
+    },
+    "master_body_tokens": 2159,
+    "master_budget": 2750,
+    "master_capabilities": 4,
+    "master_guideline": 4500,
+    "budget_kind": "advisory",
+    "references": {
+      "reference-mcelreath-statistical-rethinking.md": {
+        "tokens": 9228,
+        "guideline": 19500,
+        "cap": 19500,
+        "budget_kind": "advisory",
+        "depth": "study",
+        "type": "technical",
+        "sections": 15,
+        "budget": 12196
+      },
+      "reference-tetlock-expert-political-judgment.md": {
+        "tokens": 7870,
+        "guideline": 19500,
+        "cap": 19500,
+        "budget_kind": "advisory",
+        "depth": "study",
+        "type": "technical",
+        "sections": 8,
+        "budget": 9924
+      }
+    },
+    "books": 2
+  }
+}

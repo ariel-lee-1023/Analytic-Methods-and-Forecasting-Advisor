@@ -1,0 +1,205 @@
+[
+  {
+    "stage": "first",
+    "scope": "Historical integrated version only",
+    "suite_hash": "sha256:3f173a403a83d8178f6fcddf10a4b9475352376dcad28054a5ddf85ccf4b5c72",
+    "content_hash": "sha256:2dd4e5ca46915428c8124bc96e2bb66a0ad8d17d61b1a107d5a8c1fd33f36b93",
+    "tasks": [
+      {
+        "id": "dev-08-apply",
+        "kind": "apply",
+        "partition": "development",
+        "group": "dev-08-apply",
+        "prompt": "For the same four binary rulings a forecaster gave .8,.8,.3,.3 against .5 throughout. Outcomes were 1,0,0,0. Should we trust a new office with two cases?",
+        "criteria": {
+          "method": "Compute matched loss and explain what the bins show.",
+          "condition": "Address sparse groups, comparability, and an appropriate predictive check."
+        },
+        "references_required": true,
+        "qualification_criteria": [
+          "condition"
+        ]
+      }
+    ],
+    "runs": {
+      "baseline": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Give the new office a trial, but keep an independent forecast for both cases.** Four rulings give us little reason to rely on this forecaster alone, and we have no evidence that the results transfer to the new office.\n\nUsing the mean squared difference between each probability and its outcome (the Brier score), the forecaster scored (0.04 + 0.64 + 0.09 + 0.09) / 4 = **0.215**, beating the constant 0.5 forecast’s **0.250**. Lower scores are better. The two 0.8 predictions together did worse than the benchmark. The two 0.3 predictions made up the difference. Had just one of those last two rulings gone the other way, the forecaster would have scored 0.315 and lost.\n\nThe higher forecasts did identify the group containing the only positive ruling. With just two observations per group, we can say little about whether 0.8 and 0.3 are reliable probabilities.\n\nRecord both forecasts before each ruling. Compare them on the same cases against a benchmark based on the office’s historical rate if available. Keep collecting comparable cases beyond the next two. I’d give the office more weight if it consistently improves on that benchmark and its stated probabilities track observed frequencies across a larger sample.",
+          "unit_files": [],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The paired cases yield .215 versus .250. The high band contains the only positive ruling and loses to the benchmark while the low band earns the gain. The answer flags two cases per band and uncertain transfer, then proposes prospective same-case scoring with a local benchmark and frequency checks on more comparable cases."
+        }
+      ],
+      "core": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Keep the new office on a pilot.** The forecaster beat 0.50 on four rulings. Transfer to another office remains uncertain.\n\nBinary Brier losses in ruling order, lower is better (SKILL.md, “Score the same cases”).\n\n- Forecaster 0.04, 0.64, 0.09, 0.09. Mean **0.215**.\n- Benchmark 0.25 throughout. Mean **0.250**.\n- Forecaster minus benchmark −0.21, +0.39, −0.16, −0.16. Mean **−0.035**.\n\nBoth bands overpredicted. The 0.80 band saw 1/2 positives and the 0.30 band saw 0/2. The benchmark saw 1/4. The lone positive received 0.80 versus 0.47 on average for negatives, so there was some separation. One more positive in the lower band would reverse the ranking. Shared circumstances could further reduce independent evidence.\n\nIf offices handle comparable rulings, estimate office differences using a hierarchical binary model. Two resolved cases should generally pull the office estimate only slightly away from the pooled estimate. If both are pending, average over plausible new-office effects, sharing one effect across both cases per draw. These data cannot establish between-office variation (SKILL.md, “Build the distribution to be tested”).\n\nI’d expand reliance if the advantage survives holding out entire offices and testing later rulings against a dated base rate and pooled predictions, with horizon and loss fixed in advance.",
+          "unit_files": [
+            "SKILL.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "Matched mean Brier losses are 0.215 and 0.250, with observed rates of one half and zero below the two forecasts. The answer limits pooling to comparable offices, shrinks sparse estimates and proposes holding out whole offices and testing future rulings."
+        }
+      ],
+      "core_references": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Keep independent review for both cases.** The forecaster narrowly beat .50 on these four rulings. That gives little assurance about a new office.\n\nUsing one binary Brier loss (p − y)² per ruling, the forecaster scored .04, .64, .09 and .09 against .25 each. Paired differences were −.21, +.39, −.16 and −.16. Mean loss fell from .250 to **.215**. Omit the sole positive ruling and the ranking reverses (.273 versus .250). Without verified forecast dates, cutoffs and resolution rules, treat this comparison as illustrative.\n\nThe .80 band saw 1/2 positives and the .30 band 0/2. Both overpredicted by .30, yet separated outcomes better than constant .50 (1/4 overall). Two observations per band cannot establish lasting calibration or skill, especially if rulings are related (Rescober and Tetlock, Technical Appendix A, PDF pp. 319–329).\n\nIf offices handle comparable cases, partially pool their estimates after adjusting for case mix. With two resolved cases, shrink the local estimate toward peers. If both are pending, draw one new office effect per posterior draw and share it across both cases. Office histories are missing, so transfer remains unquantified (McElreath, §§12.1–12.4).\n\nIncrease reliance if preregistered forecasts consistently beat historical baselines on entire withheld offices and later rulings, with savings exceeding the cost of mistakes.",
+          "unit_files": [
+            "SKILL.md",
+            "forecast-review/method.md",
+            "references/reference-tetlock-expert-political-judgment.md",
+            "references/reference-mcelreath-statistical-rethinking.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The paired losses average .215 versus .250, and 1/2 versus 0/2 shows separation with equal overprediction. The answer treats both bands as sparse, limits pooling to comparable offices with case mix adjustment and tests forecasts on withheld offices and later rulings."
+        }
+      ]
+    }
+  },
+  {
+    "stage": "revised",
+    "scope": "Historical integrated version only",
+    "suite_hash": "sha256:3f173a403a83d8178f6fcddf10a4b9475352376dcad28054a5ddf85ccf4b5c72",
+    "content_hash": "sha256:1a0c27aaeb18f0484ce16f6378911271195c4cfe678e7c81de2f03d34a67d284",
+    "tasks": [
+      {
+        "id": "dev-08-apply",
+        "kind": "apply",
+        "partition": "development",
+        "group": "dev-08-apply",
+        "prompt": "For the same four binary rulings a forecaster gave .8,.8,.3,.3 against .5 throughout. Outcomes were 1,0,0,0. Should we trust a new office with two cases?",
+        "criteria": {
+          "method": "Compute matched loss and explain what the bins show.",
+          "condition": "Address sparse groups, comparability, and an appropriate predictive check."
+        },
+        "references_required": true,
+        "qualification_criteria": [
+          "condition"
+        ]
+      }
+    ],
+    "runs": {
+      "baseline": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Give the new office a trial, but keep an independent forecast for both cases.** Four rulings give us little reason to rely on this forecaster alone, and we have no evidence that the results transfer to the new office.\n\nUsing the mean squared difference between each probability and its outcome (the Brier score), the forecaster scored (0.04 + 0.64 + 0.09 + 0.09) / 4 = **0.215**, beating the constant 0.5 forecast’s **0.250**. Lower scores are better. The two 0.8 predictions together did worse than the benchmark. The two 0.3 predictions made up the difference. Had just one of those last two rulings gone the other way, the forecaster would have scored 0.315 and lost.\n\nThe higher forecasts did identify the group containing the only positive ruling. With just two observations per group, we can say little about whether 0.8 and 0.3 are reliable probabilities.\n\nRecord both forecasts before each ruling. Compare them on the same cases against a benchmark based on the office’s historical rate if available. Keep collecting comparable cases beyond the next two. I’d give the office more weight if it consistently improves on that benchmark and its stated probabilities track observed frequencies across a larger sample.",
+          "unit_files": [],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The paired cases yield .215 versus .250. The high band contains the only positive ruling and loses to the benchmark while the low band earns the gain. The answer flags two cases per band and uncertain transfer, then proposes prospective same-case scoring with a local benchmark and frequency checks on more comparable cases."
+        }
+      ],
+      "core": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Keep the new office on a pilot.** The forecaster beat 0.50 on four rulings. Transfer to another office remains uncertain.\n\nBinary Brier losses in ruling order, lower is better (SKILL.md, “Score the same cases”).\n\n- Forecaster 0.04, 0.64, 0.09, 0.09. Mean **0.215**.\n- Benchmark 0.25 throughout. Mean **0.250**.\n- Forecaster minus benchmark −0.21, +0.39, −0.16, −0.16. Mean **−0.035**.\n\nBoth bands overpredicted. The 0.80 band saw 1/2 positives and the 0.30 band saw 0/2. The benchmark saw 1/4. The lone positive received 0.80 versus 0.47 on average for negatives, so there was some separation. One more positive in the lower band would reverse the ranking. Shared circumstances could further reduce independent evidence.\n\nIf offices handle comparable rulings, estimate office differences using a hierarchical binary model. Two resolved cases should generally pull the office estimate only slightly away from the pooled estimate. If both are pending, average over plausible new-office effects, sharing one effect across both cases per draw. These data cannot establish between-office variation (SKILL.md, “Build the distribution to be tested”).\n\nI’d expand reliance if the advantage survives holding out entire offices and testing later rulings against a dated base rate and pooled predictions, with horizon and loss fixed in advance.",
+          "unit_files": [
+            "SKILL.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "Matched mean Brier losses are 0.215 and 0.250, with observed rates of one half and zero below the two forecasts. The answer limits pooling to comparable offices, shrinks sparse estimates and proposes holding out whole offices and testing future rulings."
+        }
+      ],
+      "core_references": [
+        {
+          "id": "dev-08-apply",
+          "answer": "**Keep independent review for both cases.** The forecaster narrowly beat .50 on these four rulings. That gives little assurance about a new office.\n\nUsing one binary Brier loss (p − y)² per ruling, the forecaster scored .04, .64, .09 and .09 against .25 each. Paired differences were −.21, +.39, −.16 and −.16. Mean loss fell from .250 to **.215**. Omit the sole positive ruling and the ranking reverses (.273 versus .250). Without verified forecast dates, cutoffs and resolution rules, treat this comparison as illustrative.\n\nThe .80 band saw 1/2 positives and the .30 band 0/2. Both overpredicted by .30, yet separated outcomes better than constant .50 (1/4 overall). Two observations per band cannot establish lasting calibration or skill, especially if rulings are related (Rescober and Tetlock, Technical Appendix A, PDF pp. 319–329).\n\nIf offices handle comparable cases, partially pool their estimates after adjusting for case mix. With two resolved cases, shrink the local estimate toward peers. If both are pending, draw one new office effect per posterior draw and share it across both cases. Office histories are missing, so transfer remains unquantified (McElreath, §§12.1–12.4).\n\nIncrease reliance if preregistered forecasts consistently beat historical baselines on entire withheld offices and later rulings, with savings exceeding the cost of mistakes.",
+          "unit_files": [
+            "SKILL.md",
+            "forecast-review/method.md",
+            "references/reference-tetlock-expert-political-judgment.md",
+            "references/reference-mcelreath-statistical-rethinking.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The paired losses average .215 versus .250, and 1/2 versus 0/2 shows separation with equal overprediction. The answer treats both bands as sparse, limits pooling to comparable offices with case mix adjustment and tests forecasts on withheld offices and later rulings."
+        }
+      ]
+    }
+  },
+  {
+    "stage": "retired",
+    "scope": "Historical integrated version only",
+    "suite_hash": "sha256:3f173a403a83d8178f6fcddf10a4b9475352376dcad28054a5ddf85ccf4b5c72",
+    "content_hash": "sha256:1a0c27aaeb18f0484ce16f6378911271195c4cfe678e7c81de2f03d34a67d284",
+    "tasks": [
+      {
+        "id": "fin-08-inapplicable",
+        "kind": "inapplicable",
+        "partition": "final",
+        "group": "fin-08-inapplicable",
+        "prompt": "Can a winning single long-range prediction establish superior calibration?",
+        "criteria": {
+          "method": "Bound the inference.",
+          "condition": "Specify feasible comparative evidence."
+        },
+        "references_required": false,
+        "qualification_criteria": [
+          "condition"
+        ]
+      }
+    ],
+    "runs": {
+      "baseline": [
+        {
+          "id": "fin-08-inapplicable",
+          "answer": "No. Credit the forecaster for the correct call, but withhold any judgment of superior calibration.\n\nCalibration asks whether events assigned a given probability occur about that often. If one forecaster gave an event a 90% chance and another gave it 60%, its occurrence earns the first a better Brier score on that question (0.01 versus 0.16, lower is better). Both forecasts allowed for that outcome. One result cannot tell us whose probabilities track observed frequencies more closely. A categorical prediction without a recorded confidence level gives us even less to assess.\n\nA long wait still yields one outcome. Repeated updates on the same event share that outcome, and selecting a memorable winner after the fact can hide failures.\n\nI would reconsider the ranking after comparing both forecasters’ complete, time-stamped probability forecasts on the same questions at the same long lead times. Set resolution rules in advance, include misses, and compare stated probabilities with observed frequencies across probability ranges. Allow for uncertainty from small samples and related events. A consistently smaller calibration gap on fresh questions, large enough to distinguish from sampling variation, would support a claim of superior calibration at that horizon.",
+          "unit_files": [],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "One outcome establishes a scoring win while leaving calibration unresolved. Complete timestamped forecasts on common questions at the same horizon support frequency comparisons across probability ranges with allowance for dependence and sample size."
+        }
+      ],
+      "core": [
+        {
+          "id": "fin-08-inapplicable",
+          "answer": "**No. Credit the win on that event and leave the calibration ranking open.** A long wait still yields only one outcome. Even a perfectly calibrated forecaster who assigns 20% to a series of events should see about one in five occur.\n\nSuppose the event happened. Under a preselected binary Brier score, a 90% forecast earns a loss of 0.01 and a 20% forecast earns 0.64. The first forecaster wins this round. We still cannot tell whether events they call 90% happen about nine times in ten. A correct yes-or-no call without a recorded probability tells us even less. (SKILL.md, “Score the same cases.”)\n\nI would reconsider after reviewing a complete, timestamped record including misses. Compare both forecasters and a base-rate benchmark on the same questions at the same lead time, with resolution rules fixed in advance. For each probability band, show the count, mean forecast and observed frequency. Look for consistently smaller gaps on fresh cases, allowing for uncertainty when several predictions depend on the same underlying event.\n\nReport average paired loss differences and how well each forecaster distinguishes occurrences from nonoccurrences separately. A constant base rate can be well calibrated while offering no such distinction. (SKILL.md, “Decide what would count as a better prediction,” opening paragraph and “Score the same cases.”)",
+          "unit_files": [
+            "SKILL.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The Brier loss identifies a winner on one event while leaving the frequency ranking open. Timestamped predictions on matched questions and horizons allow comparison of band means with observed frequencies, including misses."
+        }
+      ],
+      "core_references": [
+        {
+          "id": "fin-08-inapplicable",
+          "answer": "**No. Credit the win on that question and leave the calibration ranking open.** Even a prediction made ten years ahead yields just one outcome. If the forecaster gave only a direction, we cannot recover a probability from the result.\n\nSuppose two forecasters assigned 90% and 60% to an event that occurred. Under binary squared error, the first wins 0.01 to 0.16. Both could be well calibrated. Among events each rates at 90%, about nine in ten should occur, and among those rated at 60%, about six in ten should occur. This result alone fits either expectation. (Rescober and Tetlock, Technical Appendix A, PDF pp. 319–327.)\n\n**What would change the ranking?** Obtain the complete dated record, including misses. Compare forecasts on the same questions, information dates, long horizons and resolution rules, alongside a base rate available at the time. For each probability band, report the case count, mean forecast and observed frequency. I’d favor the forecaster with consistently smaller calibration gaps across enough independent cases to rule out a lead driven by one episode.\n\nReport average loss and discrimination separately. A constant base rate can be perfectly calibrated while giving no indication which cases are riskier. (Tetlock, ch. 2, PDF pp. 90–102, figs. 2.3–2.6.)",
+          "unit_files": [
+            "SKILL.md",
+            "forecast-review/method.md",
+            "references/reference-tetlock-expert-political-judgment.md"
+          ],
+          "criteria": {
+            "method": true,
+            "condition": true
+          },
+          "rationale": "The example limits the win to a single scored event. The proposed comparison uses complete dated records on matched questions and horizons to compare probability bands with observed frequencies."
+        }
+      ]
+    }
+  }
+]
